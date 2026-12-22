@@ -1,0 +1,62 @@
+name: Windows C++ CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build & Test (Windows MSYS2 UCRT64)
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up MSYS2 UCRT64 environment
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-charts
+            mingw-w64-ucrt-x86_64-qt6-svg
+            mingw-w64-ucrt-x86_64-opencv
+            mingw-w64-ucrt-x86_64-sqlite3
+            mingw-w64-ucrt-x86_64-openssl
+            curl
+
+      - name: Download & verify official OpenCV Zoo ONNX models
+        run: |
+          chmod +x scripts/download_models.sh
+          ./scripts/download_models.sh
+
+      - name: Configure CMake
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
+
+      - name: Build project and tests
+        run: |
+          cmake --build build --parallel
+
+      - name: Run CTest suite (offscreen Qt)
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_PLUGIN_PATH: /ucrt64/share/qt6/plugins
+        run: |
+          ctest --test-dir build --output-on-failure --verbose
+
+      - name: Run SFace embedding lookup benchmark
+        run: |
+          ./build/tests/fas_benchmark.exe
