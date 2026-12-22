@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Recognition-Based Attendance Marking System — C++17 / Qt 6 / OpenCV</title>
+  <meta name="description" content="A secure C++17 contactless face recognition attendance management system built with Qt 6, OpenCV 5 (YuNet + SFace), SQLite3, and AES-256-GCM encryption." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        <span>FaceAttend</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#security">Security</a>
+        <a href="#quickstart">Quick Start</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <span id="themeLabel">Light</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="pill-row">
+          <span class="pill pill-accent">C++17 Native</span>
+          <span class="pill">Qt 6</span>
+          <span class="pill">OpenCV 5</span>
+          <span class="pill">YuNet + SFace</span>
+          <span class="pill">SQLite3</span>
+          <span class="pill pill-success">AES-256-GCM</span>
+        </div>
+        <h1>Face Recognition-Based<br />Attendance Marking System</h1>
+        <p class="hero-lead">
+          A secure, contactless desktop attendance management application engineered from scratch in C++17.
+          Detects multiple faces in real time, encrypts biometric templates at rest, prevents duplicate check-ins atomically,
+          and scales cosine-similarity matching to 1,000+ registered users.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System" target="_blank" rel="noopener">View Source on GitHub</a>
+          <a class="btn btn-secondary" href="#quickstart">Build &amp; Run Locally</a>
+          <a class="btn btn-ghost" href="https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System/actions/workflows/ci.yml" target="_blank" rel="noopener">Windows CI: Passing</a>
+        </div>
+        <div class="desktop-note">
+          <strong>Desktop Application Notice:</strong> This is a native C++17 / Qt 6 application that connects directly to a local webcam and encrypted SQLite database. This public website serves as the live project documentation, architecture showcase, and verified benchmark explorer.
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-num">852 &micro;s</div>
+            <div class="stat-lbl">Avg lookup @ 1,000 users<br /><small>(3,000 embeddings, CPU)</small></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">70 / 70</div>
+            <div class="stat-lbl">Automated test checks<br /><small>(Core + Qt 6 UI integration)</small></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">256-bit</div>
+            <div class="stat-lbl">AES-GCM biometric encryption<br /><small>(PBKDF2 200k auth hashing)</small></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">0</div>
+            <div class="stat-lbl">Python runtime dependencies<br /><small>(100% native C++ core)</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Core Application Modules</h2>
+          <p>Clean modular separation between Qt 6 views, background webcam processing, and the reusable <code>fas_core</code> C++ library.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <span class="card-tag">Auth</span>
+            <h3>First-Run Admin Setup</h3>
+            <p>Interactive initial administrator creation with no hardcoded production default password, salted PBKDF2-HMAC-SHA256 hashing, lockout after 5 failures, and password change.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Registration</span>
+            <h3>Multi-Angle Biometrics</h3>
+            <p>Webcam capture of up to 5 samples per user with real-time brightness, sharpness (Laplacian variance), and size quality checks plus explicit consent enforcement.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Vision</span>
+            <h3>YuNet + SFace Pipeline</h3>
+            <p>Official OpenCV Zoo ONNX models running on a dedicated background <code>QThread</code> for non-blocking multi-face detection, landmark alignment, and 128-dim embeddings.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Attendance</span>
+            <h3>Duplicate-Safe Check-In</h3>
+            <p>Atomic <code>BEGIN IMMEDIATE</code> SQLite transactions and <code>UNIQUE(user_id, attendance_date)</code> constraints prevent duplicates even under concurrent threads.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Analytics</span>
+            <h3>Dashboard &amp; Charts</h3>
+            <p>KPI cards (registered, present, absent, attendance rate), 7-day stacked bar chart, 30-day trend line, daily pie breakdown, and department summaries via Qt Charts.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Management</span>
+            <h3>Users &amp; Erasure</h3>
+            <p>Search and filter users, edit profiles, re-register face templates, or permanently erase biometric embeddings independently of attendance history.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Reports</span>
+            <h3>Records &amp; CSV Export</h3>
+            <p>Filter attendance by name, ID, department, status, and date range, inspect individual histories, view daily absentees, and export formula-safe CSV files.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">UX</span>
+            <h3>Themes &amp; Diagnostics</h3>
+            <p>Responsive sidebar UI with Light &amp; Dark themes, inline SVG icons, configurable thresholds, passive liveness toggle, camera reconnect, and SQLite online backups.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Real-Time Recognition &amp; System Architecture</h2>
+          <p>Threaded pipeline keeping the Qt 6 interface responsive while processing live frames against an in-memory normalized matrix.</p>
+        </div>
+        <div class="pipeline">
+          <div class="pipe-step">
+            <span class="step-num">1</span>
+            <h3>Webcam Capture</h3>
+            <p><code>cv::VideoCapture</code> on background <code>QThread</code> with auto-reconnect.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+          <div class="pipe-step">
+            <span class="step-num">2</span>
+            <h3>YuNet Detection</h3>
+            <p>Multi-face bounding boxes &amp; 5 landmarks via <code>FaceDetectorYN</code>.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+          <div class="pipe-step">
+            <span class="step-num">3</span>
+            <h3>Liveness Heuristic</h3>
+            <p>Optional RGB sharpness, glare &amp; landmark micro-motion checks.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+          <div class="pipe-step">
+            <span class="step-num">4</span>
+            <h3>SFace Embedding</h3>
+            <p><code>alignCrop</code> + 128-dim L2-normalized vector via <code>FaceRecognizerSF</code>.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+          <div class="pipe-step">
+            <span class="step-num">5</span>
+            <h3>Matrix Search</h3>
+            <p>Single <code>N &times; 128</code> dot-product cosine similarity under shared lock.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+          <div class="pipe-step">
+            <span class="step-num">6</span>
+            <h3>Atomic SQLite</h3>
+            <p><code>BEGIN IMMEDIATE</code> check-in with <code>UNIQUE</code> day constraint.</p>
+          </div>
+        </div>
+
+        <div class="db-grid">
+          <div class="db-card">
+            <h4>Admin</h4>
+            <ul><li><code>admin_id</code> PK</li><li><code>username</code> UNIQUE</li><li><code>password_hash</code> PBKDF2</li><li><code>created_at</code></li></ul>
+          </div>
+          <div class="db-card">
+            <h4>Users</h4>
+            <ul><li><code>user_id</code> PK</li><li><code>full_name</code>, <code>department</code></li><li><code>email</code>, <code>phone</code></li><li><code>consent_given</code>, <code>consent_at</code></li></ul>
+          </div>
+          <div class="db-card">
+            <h4>Face_Embeddings</h4>
+            <ul><li><code>embedding_id</code> PK</li><li><code>user_id</code> FK CASCADE</li><li><code>embedding_data</code> AES-256-GCM</li><li><code>embedding_dim</code> (128)</li></ul>
+          </div>
+          <div class="db-card">
+            <h4>Attendance</h4>
+            <ul><li><code>attendance_id</code> PK</li><li><code>user_id</code> FK CASCADE</li><li><code>attendance_date</code> UNIQUE(uid)</li><li><code>check_in_time</code>, <code>status</code></li></ul>
+          </div>
+          <div class="db-card">
+            <h4>Settings</h4>
+            <ul><li><code>key</code> PK</li><li><code>value</code></li><li><code>updated_at</code></li><li>Thresholds, theme, cutoff</li></ul>
+          </div>
+          <div class="db-card">
+            <h4>Audit_Log</h4>
+            <ul><li><code>log_id</code> PK</li><li><code>event_type</code>, <code>actor</code></li><li><code>details</code> (no biometrics)</li><li><code>created_at</code></li></ul>
+          </div>
+        </div>
+        <p class="center-link">
+          <a href="https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">View full Mermaid architecture &amp; ER diagrams &rarr;</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Benchmarks -->
+    <section id="benchmarks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Measured Embedding Lookup Benchmark</h2>
+          <p>CPU-only Release benchmark (<code>fas_benchmark.exe</code>, GCC 16.2, OpenCV 5.1.0, 3 samples/user, 500 queries/tier).</p>
+        </div>
+        <div class="bench-card">
+          <div class="bench-controls">
+            <span class="bench-title" id="benchMetricTitle">Average Query Latency (lower is better)</span>
+            <div class="segmented" role="group" aria-label="Benchmark metric">
+              <button class="seg-btn active" type="button" data-metric="latency">Latency (&micro;s)</button>
+              <button class="seg-btn" type="button" data-metric="qps">Throughput (QPS)</button>
+            </div>
+          </div>
+          <div id="benchChart" class="bench-chart"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Registered Users</th>
+                  <th>Stored Embeddings</th>
+                  <th>Index Build</th>
+                  <th>Avg Lookup Latency</th>
+                  <th>Throughput (QPS)</th>
+                  <th>Matched</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>100</td><td>300</td><td>0.53 ms</td><td>84.9 &micro;s</td><td>11,783</td><td>500 / 500</td></tr>
+                <tr><td>1,000</td><td>3,000</td><td>1.32 ms</td><td>852.3 &micro;s</td><td>1,173</td><td>500 / 500</td></tr>
+                <tr><td>2,000</td><td>6,000</td><td>3.16 ms</td><td>1,732.3 &micro;s</td><td>577</td><td>500 / 500</td></tr>
+                <tr><td>5,000</td><td>15,000</td><td>7.25 ms</td><td>4,377.5 &micro;s</td><td>228</td><td>500 / 500</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="bench-disclaimer">
+            <strong>Important:</strong> This benchmark measures <em>only</em> the in-memory L2-normalized embedding lookup stage (matrix-vector cosine similarity). End-to-end per-frame recognition latency also includes webcam capture, YuNet face detection, and SFace feature extraction per detected face.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Testing -->
+    <section id="security" class="section section-alt">
+      <div class="container split-2">
+        <div class="card card-lg">
+          <span class="card-tag">Security &amp; Privacy</span>
+          <h2>Built With Defense-in-Depth</h2>
+          <ul class="check-list">
+            <li><strong>PBKDF2-HMAC-SHA256:</strong> 200,000 iterations, random 16-byte CSPRNG salt, constant-time <code>CRYPTO_memcmp</code> verification.</li>
+            <li><strong>AES-256-GCM at Rest:</strong> Every 128-dim embedding is encrypted with a random 12-byte IV and 16-byte authentication tag (<code>ENC1</code> envelope).</li>
+            <li><strong>No Hardcoded Defaults:</strong> Fresh installs require interactive admin creation or <code>FAS_ADMIN_USER</code>/<code>FAS_ADMIN_PASSWORD</code> env vars.</li>
+            <li><strong>SQL &amp; CSV Safety:</strong> Parameterized prepared statements plus spreadsheet formula-injection escaping (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>).</li>
+            <li><strong>Consent &amp; Erasure:</strong> Informed consent enforced on registration and re-registration; embeddings can be purged without deleting attendance logs.</li>
+          </ul>
+          <p class="subtle-note">
+            <strong>Honest Limitation:</strong> Passive RGB liveness checks help deter static photos and glare, but cannot guarantee protection against high-resolution video replay or 3D masks.
+          </p>
+        </div>
+
+        <div class="card card-lg">
+          <span class="card-tag card-tag-success">Automated Verification</span>
+          <h2>CTest &amp; Windows CI</h2>
+          <p class="muted">Every push to <code>main</code> builds on <code>windows-latest</code> via GitHub Actions (MSYS2 UCRT64), downloads &amp; verifies official ONNX models via SHA-256, and executes all tests.</p>
+          <div class="test-row">
+            <div>
+              <strong>FaceAttendanceCoreTests</strong>
+              <p>Auth, AES-GCM tamper check, CSV escaping, multi-face index, real ONNX loading, 8-thread concurrent check-in race, erasure &amp; DB errors.</p>
+            </div>
+            <span class="badge-pass">46 / 46</span>
+          </div>
+          <div class="test-row">
+            <div>
+              <strong>RegistrationButtonIntegrationTest</strong>
+              <p>Offscreen Qt 6 click test of <code>Save User &amp; Biometrics</code> using real 128-dim SFace embeddings, consent enforcement, DB verification &amp; live indexing.</p>
+            </div>
+            <span class="badge-pass">24 / 24</span>
+          </div>
+          <a class="btn btn-secondary btn-full" href="https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System/actions" target="_blank" rel="noopener">Inspect GitHub Actions Runs &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Quick Start</h2>
+          <p>Clone the repository, download the official OpenCV Zoo ONNX models (SHA-256 verified), build, and run.</p>
+        </div>
+        <div class="quickstart-card">
+          <div class="os-tabs" role="tablist">
+            <button class="os-tab active" type="button" data-os="windows">Windows (MSYS2 UCRT64)</button>
+            <button class="os-tab" type="button" data-os="linux">Linux (Ubuntu / Debian)</button>
+          </div>
+          <div class="code-panel" id="os-windows">
+            <button class="copy-btn" type="button" data-target="code-win">Copy</button>
+            <pre><code id="code-win">git clone https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System.git
+cd Face-Recognition-Attendance-System
+
+# 1. Download &amp; SHA-256 verify official OpenCV Zoo YuNet + SFace models
+.\scripts\download_models.ps1
+
+# 2. Configure &amp; build Release binary (MSYS2 UCRT64 packages required)
+$env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+
+# 3. Run automated tests &amp; launch desktop app
+ctest --test-dir build --output-on-failure
+.\scripts\run_app.ps1</code></pre>
+          </div>
+          <div class="code-panel hidden" id="os-linux">
+            <button class="copy-btn" type="button" data-target="code-linux">Copy</button>
+            <pre><code id="code-linux">git clone https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System.git
+cd Face-Recognition-Attendance-System
+
+# 1. Download &amp; SHA-256 verify official OpenCV Zoo YuNet + SFace models
+chmod +x scripts/download_models.sh && ./scripts/download_models.sh
+
+# 2. Configure, build &amp; run tests
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+
+# 3. Launch application
+./build/FaceAttendanceSystem</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>Face Recognition-Based Attendance Marking System</strong>
+        <p class="muted">MIT License &bull; Built with C++17, Qt 6, OpenCV 5, SQLite3 &amp; OpenSSL</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        <a href="https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+        <a href="https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

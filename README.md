@@ -1,10 +1,13 @@
 # Face Recognition-Based Attendance Marking System
 
 [![Windows C++ CI](https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System/actions/workflows/ci.yml/badge.svg)](https://github.com/Varshitha-collab-7989/Face-Recognition-Attendance-System/actions/workflows/ci.yml)
+[![Project Website](https://img.shields.io/badge/Website-Live%20Showcase-3B82F6.svg)](https://varshitha-collab-7989.github.io/Face-Recognition-Attendance-System/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)](https://isocpp.org/)
 [![Qt 6](https://img.shields.io/badge/Qt-6-41CD52.svg)](https://www.qt.io/)
 [![OpenCV 5](https://img.shields.io/badge/OpenCV-5-5C3EE8.svg)](https://opencv.org/)
+
+**Live Project Website:** https://varshitha-collab-7989.github.io/Face-Recognition-Attendance-System/
 
 ---
 
